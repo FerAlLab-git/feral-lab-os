@@ -5,6 +5,13 @@ All notable changes to the `decision-modeling` plugin are recorded here. Version
 `plugins/decision-modeling/.claude-plugin/plugin.json` is what Claude Code uses to detect an
 update, so every release changes it and adds an entry below.
 
+## [Unreleased]
+
+### Changed
+
+- `dm-calibration`: `imisr` is now on CRAN, so the IMIS example installs it with
+  `install.packages("imisr")` instead of from GitHub. Nothing to do for users.
+
 ## [0.1.0] - 2026-11-03
 
 ### Added

@@ -226,7 +226,7 @@ posterior is being represented by a handful of points, and the answer is not tru
 no matter how tidy the output looks.
 
 ```r
-library(imisr)  # successor of the archived IMIS: remotes::install_github("FerAlLab-git/imisr")
+library(imisr)  # successor of the archived IMIS, on CRAN: install.packages("imisr")
 fit_imis <- imis(log_likelihood = calc_log_lik,  # matrix in, one value per row out
                  log_prior      = calc_log_prior,
                  sample_prior   = sample_prior,
