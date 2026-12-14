@@ -5,7 +5,7 @@ All notable changes to the `decision-modeling` plugin are recorded here. Version
 `plugins/decision-modeling/.claude-plugin/plugin.json` is what Claude Code uses to detect an
 update, so every release changes it and adds an entry below.
 
-## [Unreleased]
+## [0.1.1] - 2026-12-14
 
 ### Changed
 
