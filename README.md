@@ -95,7 +95,9 @@ If you are not a member of FerAlLab-git, fork the repository first and open the 
    ```bash
    git checkout -b <short-description>
    ```
-2. **Edit the skill** under `plugins/decision-modeling/skills/<skill-name>/`.
+2. **Edit the skill** under `plugins/decision-modeling/skills/<skill-name>/`. Its
+   `description` can have at most 1,024 characters, the limit of claude.ai; a check on the
+   pull request fails if it is longer.
 3. **Add an entry to [CHANGELOG.md](CHANGELOG.md)** under a `## [Unreleased]` heading at the
    top (add the heading if it is not there). Say what changed and whether users need to do
    anything.
