@@ -5,7 +5,7 @@ All notable changes to the `decision-modeling` plugin are recorded here. Version
 `plugins/decision-modeling/.claude-plugin/plugin.json` is what Claude Code uses to detect an
 update, so every release changes it and adds an entry below.
 
-## [Unreleased]
+## [0.2.0] - 2026-12-26
 
 ### Added
 
@@ -13,6 +13,12 @@ update, so every release changes it and adds an entry below.
   It stops for the maintainer's approval after saving a baseline, does not push a change to
   published results until the coauthors have seen it, and stops if it finds sensitive data.
   It also covers stochastic code and long runs. Nothing to do for users.
+
+### Changed
+
+- `dm-calibration`: the description is shorter, so that the skill can be uploaded to
+  claude.ai, which allows at most 1,024 characters. The guidance in the skill is the same.
+  Nothing to do for users.
 
 ## [0.1.1] - 2026-12-14
 
