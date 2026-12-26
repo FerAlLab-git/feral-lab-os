@@ -17,7 +17,8 @@ There are two points where you stop and wait for a person:
    refactoring starts.
 2. **Before pushing a change to published results (Phase 4).** The coauthors see it first.
 
-Approval of one is not approval of the other.
+Approval of one is not approval of the other. Finding sensitive data is a third reason to
+stop, at any time (see Phase 1).
 
 ## Rules for every phase
 
@@ -47,11 +48,26 @@ in a temporary folder.
 the latest one. Read the paper, and list every number and figure it reports from this code.
 Ask who the maintainer and the coauthors are, if it is not clear.
 
-**2. Run the original code unmodified.** Record how long it takes, the R and package
+**2. Check for sensitive data.** Look in the files *and* in the whole git history, including
+deleted files and other branches, for restricted or individual-level data, credentials, and
+local paths. Look inside data files such as `.RData` and `.rds` too. Do this before you move,
+commit, push or publish anything, and again before each push.
+
+If you find any, stop: do not move, commit, push or publish anything until the maintainer
+decides what to do. Report what it is and where, without repeating the values. If the
+repository is already public, say so right away. Do not delete files or rewrite the history
+on your own; deleting a file does not remove it from the history.
+
+**3. Run the original code unmodified.** Record how long it takes, the R and package
 versions, and everything that fails. If it needs a change to run at all (a path, a removed
 function), make the smallest one in the export and write it down.
 
-**3. Save the baseline.** Save the results from the *original functions*, in full precision:
+If the full analysis would take hours, do not start it. Time a small part, estimate the
+total, and propose a smaller baseline at the stop in step 6: the same code and seed with
+fewer iterations, individuals or scenarios. Say what it would not cover. The full analysis
+then runs once before merging (Phase 3).
+
+**4. Save the baseline.** Save the results from the *original functions*, in full precision:
 
 - Every value the code computes, not only those the paper reports: all scenarios, thresholds
   and grid points. A bug in a refactor often shows up only where nobody was looking.
@@ -62,11 +78,19 @@ Run it twice. If anything differs, find the source: a missing seed, or a package
 ties at random. Those results need a tolerance or a seed, and you must know which ones they
 are before you compare anything with them.
 
-**4. Compare three things:** the paper, the original output, and what the code actually does.
+**If the code draws random numbers,** save the seed, the output of `RNGkind()` and the R
+version with the baseline. R 3.6.0 changed how `sample()` draws when `prob` is not given, so
+the same seed can give other results in older code, sometimes for only some of the numbers.
+Before you call a result of code written before R 3.6.0 irreproducible, run
+`RNGkind(sample.kind = "Rounding")` before the script sets its seed, and compare again. R
+warns about this sampler; that is expected. If it reproduces the paper, use it for the
+baseline and for the tests.
+
+**5. Compare three things:** the paper, the original output, and what the code actually does.
 Check rounding before calling something a difference. Check units, labels and definitions
 too, not only values: a number can be right and described wrongly.
 
-**5. Report, then stop.** Give the maintainer:
+**6. Report, then stop.** Give the maintainer:
 
 - Whether the original code reproduces the paper, number by number.
 - What you found, in three groups: no effect on results, changes only how a figure looks,
@@ -75,6 +99,9 @@ too, not only values: a number can be right and described wrongly.
   do not choose.
 - The plan: package name and version, the files to create, the order of commits, the
   dependencies to pin, and the tolerance for each comparison.
+- For stochastic code, any planned change to the order of the draws, with the number of seeds
+  and the tolerance you propose for it. For long runs, the smaller baseline.
+- Any sensitive data you found, and the options for it.
 - Your questions, each with a recommended answer.
 
 **Do not start Phase 2 until the maintainer approves the plan.** The original request to
@@ -106,12 +133,24 @@ counted (an optimal strategy, a sample size) must match exactly. Computed quanti
 stated tolerance, such as 1e-8, with a reason if it is looser. Compare dimensions and names
 as well, so that a reordered table cannot pass.
 
+**Stochastic code.** While the order of the draws is unchanged, require an exact match with
+the same seed and `RNGkind()`. The tolerance above is for floating-point rounding, never for
+Monte Carlo error: a result that is only "close" means that the draws changed. Vectorizing a
+loop, drawing in another order, adding a draw, or running in parallel all change the order.
+
+If a change alters that order, put it in its own commit, after the refactor matches exactly.
+Then run the old and the new code with many seeds and compare the difference between their
+means with its Monte Carlo error, using the number of seeds and the tolerance agreed at the
+stop in Phase 1. One seed proves nothing here. If this changes a published value, even within
+Monte Carlo error, Phase 4 applies.
+
 **Things that change results or figures without an error:**
 
 - Text columns became factors by default before R 4.0.0. Later versions can swap the colors
   and markers of groups in old plotting code.
 - Values matched by column position instead of by name.
-- Ties in `max.col()` or `sample()`, and a newer version of a package with another default.
+- Ties broken at random, as in `max.col()`, and a newer version of a package with another
+  default.
 - Vectors recycled when the lengths differ.
 - Numbers used as names: `100000` can become `"1e+05"` and stop matching.
 
@@ -128,6 +167,10 @@ Run these, and report the actual output:
 - **Every figure, by eye,** beside the published one. Look for swapped colors, wrong axis
   labels and cut-off legends.
 - The example in the README, run as written.
+- **The full analysis, once, before merging,** if the baseline was a smaller one. Compare it
+  with the published results, and tell the maintainer if it has not been run yet.
+- **Sensitive data,** again, in everything that will be pushed or sent, including the baseline
+  files and the git bundle.
 
 ## Phase 4: changes to published results
 
