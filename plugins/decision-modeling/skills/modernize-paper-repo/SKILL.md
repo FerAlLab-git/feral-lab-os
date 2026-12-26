@@ -79,8 +79,14 @@ ties at random. Those results need a tolerance or a seed, and you must know whic
 are before you compare anything with them.
 
 **If the code draws random numbers,** save the seed, the output of `RNGkind()` and the R
-version with the baseline. R 3.6.0 changed how `sample()` draws when `prob` is not given, so
-the same seed can give other results in older code, sometimes for only some of the numbers.
+version with the baseline. R 3.6.0 changed how `sample()` draws in two cases, so the same
+seed can give other results in older code, sometimes for only some of the numbers:
+
+- `prob` is not given.
+- `prob` is given, `replace = TRUE`, and more than 200 values are reasonably probable, because
+  R then uses Walker's alias method. Resampling posterior draws by importance weight is a
+  common example.
+
 Before you call a result of code written before R 3.6.0 irreproducible, run
 `RNGkind(sample.kind = "Rounding")` before the script sets its seed, and compare again. R
 warns about this sampler; that is expected. If it reproduces the paper, use it for the
