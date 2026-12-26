@@ -10,6 +10,7 @@ that currently offers one plugin, `decision-modeling`.
 |---|---|
 | `dm-calibration` | Setting up, extending or debugging a model calibration in R: choosing the likelihood for each target (binomial, Poisson, negative binomial, multinomial, overdispersion, model discrepancy), running the PRE-CISE pre-calibration checks (coverage, sensitivity, collinearity) before spending compute, choosing a search method (random search, Nelder-Mead, IMIS, DEzs MCMC), diagnosing non-identifiability, and deciding whether parallelizing is worth it |
 | `model-code-review` | Reviewing existing R and simulation-model code: correctness first (rate and probability conversion, transition matrices, time indexing, random numbers), then reproducibility, then computational efficiency |
+| `modernize-paper-repo` | Turning the code of a published paper into a maintained R package without silently changing its results: saving a baseline from the original code, stopping for approval, refactoring until the results match, and showing coauthors any change to published results before it is pushed |
 | `lab-conventions` | Coding and naming conventions for decision models, based on the DARTH coding framework. For the project folder layout it points to [FerAlLab-git/project-template](https://github.com/FerAlLab-git/project-template) |
 
 Claude uses each skill on its own when a request matches it. You can also call one directly,
@@ -44,8 +45,8 @@ claude plugin list
 ```
 
 You should see `decision-modeling@feral-lab-os` with `Status: enabled`. Then start
-`claude`, type `/`, and look for `dm-calibration`, `lab-conventions` and
-`model-code-review`.
+`claude`, type `/`, and look for `dm-calibration`, `lab-conventions`,
+`model-code-review` and `modernize-paper-repo`.
 
 If your machine has no GitHub SSH key, set `CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1` in your
 environment so Claude Code clones over HTTPS. The repository is public, so no GitHub
