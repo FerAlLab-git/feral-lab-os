@@ -5,6 +5,14 @@ All notable changes to the `decision-modeling` plugin are recorded here. Version
 `plugins/decision-modeling/.claude-plugin/plugin.json` is what Claude Code uses to detect an
 update, so every release changes it and adds an entry below.
 
+## [Unreleased]
+
+### Added
+
+- `modernize-paper-repo`: turning the code of a published paper into a maintained R package.
+  It stops for the maintainer's approval after saving a baseline, and does not push a change
+  to published results until the coauthors have seen it. Nothing to do for users.
+
 ## [0.1.1] - 2026-12-14
 
 ### Changed
